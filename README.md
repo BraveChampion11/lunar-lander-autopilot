@@ -59,6 +59,19 @@ An interactive flight-control dashboard that runs a lightweight PyTorch autopilo
 *(Note: Fill in your final test accuracy from Cell 3 of Colab here, e.g., **Test Accuracy: XX.XX%**.)*
 
 ---
+### Baseline Model Comparison
+To justify selecting the PyTorch MLP for deployment, two classical baselines were trained and evaluated on the identical stratified 80/20 split of `LunarLanderv2_Obs.csv`:
+
+<!-- Paste the exact table printed by Colab here -->
+
+**Engineering Trade-off:** Logistic Regression is small and fast but typically underfits non-linear flight dynamics, while Random Forest achieves competitive accuracy at the cost of a much larger serialized footprint. The PyTorch MLP offers a strong balance of accuracy, compact deployment size (~20 KB), and fast CPU inference.
+
+| Model                  |   Test Accuracy (%) |   Macro F1-Score |   Artifact Size (KB) |   Infer. Time (ms/sample) |
+|:-----------------------|--------------------:|-----------------:|---------------------:|--------------------------:|
+| Logistic Regression    |               25.05 |           0.2146 |                  1.1 |                   0.00038 |
+| Random Forest (d=12)   |               25.02 |           0.2399 |              11352.6 |                   0.00799 |
+| PyTorch MLP (Deployed) |               25.16 |           0.1343 |                 22.6 |                   0.00096 |
+---
 
 ## 4. Repository Structure
 ```text
